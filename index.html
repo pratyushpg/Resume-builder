@@ -29,14 +29,15 @@
         <div class="container mx-auto px-4 flex justify-between items-center">
             <a href="#" class="text-2xl font-bold text-indigo-700 rounded-lg px-2 py-1 hover:bg-indigo-50 transition-colors">ResumeForge</a>
             <nav class="hidden md:flex space-x-6">
-                <a href="#template-showcase" class="text-gray-600 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Templates</a>
+                <a href="#template-showcase" class="text-gray-600 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors" id="navTemplates">Templates</a>
                 <a href="#features-section" class="text-gray-600 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Features</a>
                 <a href="#" class="text-gray-600 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Pricing</a>
                 <a href="#" class="text-gray-600 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Blog</a>
             </nav>
             <div class="flex items-center space-x-4">
-                <a href="#" class="text-indigo-700 font-medium hover:text-indigo-900 hidden sm:block">Sign In</a>
-                <a href="#template-showcase" class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-colors shadow-md">Get Started</a>
+                <a href="#auth-section" class="text-indigo-700 font-medium hover:text-indigo-900 hidden sm:block" id="signInLink">Sign In</a>
+                <a href="#auth-section" class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-colors shadow-md" id="getStartedHeaderBtn">Get Started</a>
+                <button id="signOutBtn" class="bg-red-500 text-white px-5 py-2 rounded-lg font-semibold hover:bg-red-600 transition-colors shadow-md hidden">Sign Out</button>
             </div>
             <!-- Mobile Menu Button (Hamburger) -->
             <button class="md:hidden text-gray-600 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-md p-2">
@@ -46,7 +47,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white py-20 md:py-28 text-center relative overflow-hidden">
+    <section class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white py-20 md:py-28 text-center relative overflow-hidden" id="hero-section">
         <div class="container mx-auto px-4 relative z-10">
             <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 drop-shadow-lg">
                 Craft Your <span class="text-yellow-300">Perfect Resume</span>, Land Your Dream Job.
@@ -54,7 +55,7 @@
             <p class="text-lg md:text-xl mb-10 max-w-2xl mx-auto opacity-90">
                 Unlock professional, ATS-friendly templates and powerful tools to create a resume that truly stands out.
             </p>
-            <a href="#template-showcase" class="bg-white text-indigo-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg transform hover:scale-105 inline-block">
+            <a href="#auth-section" class="bg-white text-indigo-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg transform hover:scale-105 inline-block" id="buildMyResumeHeroBtn">
                 Build My Resume Now
             </a>
         </div>
@@ -66,6 +67,41 @@
                 <rect x="50" y="50" width="20" height="20" rx="5" fill="currentColor" class="text-yellow-300"></rect>
                 <polygon points="10 10, 30 5, 25 25" fill="currentColor" class="text-indigo-300"></polygon>
             </svg>
+        </div>
+    </section>
+
+    <!-- Authentication Section (New!) -->
+    <section id="auth-section" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-md">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">Welcome to ResumeForge</h2>
+            <p class="text-center text-lg text-gray-600 mb-8">
+                **New user?** Create your account below to get started. **Returning user?** Please sign in.
+            </p>
+
+            <div id="authErrorMessage" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-4" role="alert">
+                <strong class="font-bold">Error!</strong>
+                <span class="block sm:inline" id="authErrorText"></span>
+            </div>
+
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl">                <form id="authForm" class="space-y-6">
+                    <div>
+                        <label for="authEmail" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input type="email" id="authEmail" name="authEmail" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="your@example.com" required>
+                    </div>
+                    <div>
+                        <label for="authPassword" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="authPassword" name="authPassword" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="********" required>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <button type="button" id="signUpBtn" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors shadow-md">
+                            Sign Up
+                        </button>
+                        <button type="button" id="signInBtn" class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors shadow-md">
+                            Sign In
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </section>
 
@@ -151,7 +187,7 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
     </section>
 
     <!-- Template Showcase / Featured Templates -->
-    <section id="template-showcase" class="py-16 md:py-24 bg-white">
+    <section id="template-showcase" class="py-16 md:py-24 bg-white hidden">
         <div class="container mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Choose from Our Diverse Template Library</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -186,7 +222,7 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
     </section>
 
     <!-- Key Features Section -->
-    <section id="features-section" class="py-16 md:py-24 bg-gray-100">
+    <section id="features-section" class="py-16 md:py-24 bg-gray-100 hidden">
         <div class="container mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Powerful Features to Help You Succeed</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -219,7 +255,7 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
     </section>
 
     <!-- Call to Action -->
-    <section class="bg-gradient-to-r from-green-500 to-blue-500 text-white py-16 md:py-20 text-center">
+    <section class="bg-gradient-to-r from-green-500 to-blue-500 text-white py-16 md:py-20 text-center hidden" id="call-to-action-section">
         <div class="container mx-auto px-4">
             <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Make Your Next Career Move?</h2>
             <p class="text-lg md:text-xl mb-8 max-w-xl mx-auto opacity-90">
@@ -241,8 +277,8 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
             <div>
                 <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
                 <ul class="space-y-2">
-                    <li><a href="#template-showcase" class="text-sm hover:text-white transition-colors">Templates</a></li>
-                    <li><a href="#features-section" class="text-sm hover:text-white transition-colors">Features</a></li>
+                    <li><a href="#template-showcase" class="text-sm hover:text-white transition-colors" id="footerTemplatesLink">Templates</a></li>
+                    <li><a href="#features-section" class="text-sm hover:text-white transition-colors" id="footerFeaturesLink">Features</a></li>
                     <li><a href="#" class="text-sm hover:text-white transition-colors">Pricing</a></li>
                     <li><a href="#" class="text-sm hover:text-white transition-colors">Blog</a></li>
                 </ul>
@@ -279,14 +315,14 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
     <!-- Firebase SDK Imports and Initialization -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // Global variables for Firebase instances
         let app;
         let auth;
         let db;
-        let userId = 'anonymous'; // Default to anonymous
+        let userId = null; // Changed from 'anonymous' to null
         let currentLoadedResumeData = {}; // To store the latest loaded data
 
         // Helper function for exponential backoff
@@ -318,12 +354,12 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
         window.onload = async () => {
             const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
             const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
-            const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+            // __initial_auth_token is no longer used for email/password auth
 
             if (Object.keys(firebaseConfig).length === 0) {
                 console.error("Firebase config is missing. Please ensure __firebase_config is set.");
-                document.getElementById('errorMessage').classList.remove('hidden');
-                document.getElementById('errorText').innerText = "Firebase is not configured. Data storage will not work.";
+                document.getElementById('authErrorMessage').classList.remove('hidden');
+                document.getElementById('authErrorText').innerText = "Firebase is not configured. Authentication and data storage will not work.";
                 return;
             }
 
@@ -332,35 +368,55 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // Authenticate user
-                if (initialAuthToken) {
-                    await signInWithCustomToken(auth, initialAuthToken);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
                 onAuthStateChanged(auth, async (user) => {
                     if (user) {
                         userId = user.uid;
                         document.getElementById('displayUserId').innerText = userId;
                         console.log("Authenticated as user:", userId);
+                        
+                        // Hide auth section, show content sections
+                        document.getElementById('auth-section').classList.add('hidden');
+                        document.getElementById('template-showcase').classList.remove('hidden');
+                        document.getElementById('features-section').classList.remove('hidden');
+                        document.getElementById('call-to-action-section').classList.remove('hidden');
+                        document.getElementById('signInLink').classList.add('hidden');
+                        document.getElementById('getStartedHeaderBtn').classList.add('hidden');
+                        document.getElementById('signOutBtn').classList.remove('hidden');
+                        document.getElementById('navTemplates').setAttribute('href', '#template-showcase');
+                        document.getElementById('footerTemplatesLink').setAttribute('href', '#template-showcase');
+                        document.getElementById('footerFeaturesLink').setAttribute('href', '#features-section');
+
 
                         // Load existing resume data for the user
                         await loadResumeData(userId, appId);
                     } else {
+                        userId = null;
                         console.log("No user is signed in.");
                         document.getElementById('displayUserId').innerText = 'Not authenticated';
-                        // Optionally sign in anonymously if not already
-                        if (!auth.currentUser) {
-                            await signInAnonymously(auth);
-                        }
+
+                        // Show auth section, hide content sections
+                        document.getElementById('auth-section').classList.remove('hidden');
+                        document.getElementById('template-showcase').classList.add('hidden');
+                        document.getElementById('resume-builder').classList.add('hidden');
+                        document.getElementById('features-section').classList.add('hidden');
+                        document.getElementById('call-to-action-section').classList.add('hidden');
+                        document.getElementById('signInLink').classList.remove('hidden');
+                        document.getElementById('getStartedHeaderBtn').classList.remove('hidden');
+                        document.getElementById('signOutBtn').classList.add('hidden');
+                        document.getElementById('navTemplates').setAttribute('href', '#auth-section'); // Redirect to login
+                        document.getElementById('footerTemplatesLink').setAttribute('href', '#auth-section'); // Redirect to login
+                        document.getElementById('footerFeaturesLink').setAttribute('href', '#auth-section'); // Redirect to login
+
+
+                        // Scroll to auth section if not already there
+                        document.getElementById('auth-section').scrollIntoView({ behavior: 'smooth' });
                     }
                 });
 
             } catch (error) {
-                console.error("Error initializing Firebase or authenticating:", error);
-                document.getElementById('errorMessage').classList.remove('hidden');
-                document.getElementById('errorText').innerText = `Failed to initialize app or authenticate: ${error.message}`;
+                console.error("Error initializing Firebase:", error);
+                document.getElementById('authErrorMessage').classList.remove('hidden');
+                document.getElementById('authErrorText').innerText = `Failed to initialize app: ${error.message}`;
             }
         };
 
@@ -369,20 +425,89 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
             document.getElementById('loadingIndicator').classList.toggle('hidden', !isVisible);
         }
 
-        // Function to show error message
+        // Function to show authentication error message
+        function showAuthErrorMessage(message) {
+            document.getElementById('authErrorMessage').classList.remove('hidden');
+            document.getElementById('authErrorText').innerText = message;
+        }
+
+        // Function to hide authentication error message
+        function hideAuthErrorMessage() {
+            document.getElementById('authErrorMessage').classList.add('hidden');
+            document.getElementById('authErrorText').innerText = '';
+        }
+
+        // Function to show general error message (for resume builder)
         function showErrorMessage(message) {
             document.getElementById('errorMessage').classList.remove('hidden');
             document.getElementById('errorText').innerText = message;
         }
 
-        // Function to hide error message
+        // Function to hide general error message (for resume builder)
         function hideErrorMessage() {
             document.getElementById('errorMessage').classList.add('hidden');
             document.getElementById('errorText').innerText = '';
         }
 
+        // --- Authentication Logic ---
+        document.getElementById('signUpBtn').addEventListener('click', async () => {
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            hideAuthErrorMessage();
+
+            if (!email || !password) {
+                showAuthErrorMessage("Please enter both email and password.");
+                return;
+            }
+
+            try {
+                await createUserWithEmailAndPassword(auth, email, password);
+                console.log("User signed up successfully!");
+                // onAuthStateChanged will handle UI update
+            } catch (error) {
+                console.error("Error signing up:", error);
+                showAuthErrorMessage(`Sign Up Failed: ${error.message}`);
+            }
+        });
+
+        document.getElementById('signInBtn').addEventListener('click', async () => {
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            hideAuthErrorMessage();
+
+            if (!email || !password) {
+                showAuthErrorMessage("Please enter both email and password.");
+                return;
+            }
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                console.log("User signed in successfully!");
+                // onAuthStateChanged will handle UI update
+            } catch (error) {
+                console.error("Error signing in:", error);
+                showAuthErrorMessage(`Sign In Failed: ${error.message}`);
+            }
+        });
+
+        document.getElementById('signOutBtn').addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+                console.log("User signed out.");
+                // onAuthStateChanged will handle UI update
+            } catch (error) {
+                console.error("Error signing out:", error);
+                showAuthErrorMessage(`Sign Out Failed: ${error.message}`);
+            }
+        });
+
         // Load Resume Data from Firestore
         async function loadResumeData(currentUserId, currentAppId) {
+            if (!currentUserId) {
+                console.log("Not authenticated, skipping resume data load.");
+                document.getElementById('resume-builder').classList.add('hidden');
+                return;
+            }
             showLoading(true);
             hideErrorMessage();
             try {
@@ -441,8 +566,8 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
             showLoading(true);
             hideErrorMessage();
 
-            if (!db || !userId || userId === 'anonymous') {
-                showErrorMessage("Database not initialized or user not authenticated. Please wait for authentication to complete.");
+            if (!db || !userId) { // Ensure userId is not null
+                showErrorMessage("User not authenticated. Please sign in to save data.");
                 showLoading(false);
                 return;
             }
@@ -497,29 +622,50 @@ B.S. in Electrical Engineering, State University (2019)"></textarea>
             });
         });
 
-        // Update the "Build My Resume Now" (Hero) and "Explore All Templates" buttons/links
-        // These now scroll to the template showcase if the builder is not yet visible,
-        // or directly to the builder if a template is already implicitly or explicitly chosen.
-        document.querySelectorAll('a[href="#template-showcase"]').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
+        // Update navigation links to handle authenticated state
+        document.getElementById('buildMyResumeHeroBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (userId) { // If logged in, go to templates
+                document.getElementById('template-showcase').classList.remove('hidden');
                 document.getElementById('template-showcase').scrollIntoView({ behavior: 'smooth' });
-            });
+            } else { // If not logged in, go to auth
+                document.getElementById('auth-section').scrollIntoView({ behavior: 'smooth' });
+            }
         });
-        document.querySelectorAll('a[href="#resume-builder"]').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                // If a template is selected or data is present, scroll to builder and show it
-                if (document.getElementById('selectedTemplate').value || Object.keys(currentLoadedResumeData).length > 0) {
-                     document.getElementById('resume-builder').classList.remove('hidden');
-                     document.getElementById('resume-builder').scrollIntoView({ behavior: 'smooth' });
-                } else {
-                    // Otherwise, prompt to select a template first
-                    document.getElementById('template-showcase').scrollIntoView({ behavior: 'smooth' });
-                    // Optionally add a subtle alert or highlight to template section
-                    console.log("Please select a template first!");
-                }
-            });
+
+        document.getElementById('getStartedHeaderBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (userId) { // If logged in, go to templates
+                document.getElementById('template-showcase').classList.remove('hidden');
+                document.getElementById('template-showcase').scrollIntoView({ behavior: 'smooth' });
+            } else { // If not logged in, go to auth
+                document.getElementById('auth-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        document.getElementById('signInLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('auth-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Update general navigation links to handle authenticated state
+        document.querySelectorAll('nav a[href^="#"], footer a[href^="#"]').forEach(link => {
+            if (link.id !== 'signInLink' && link.id !== 'getStartedHeaderBtn' && link.id !== 'buildMyResumeHeroBtn') {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+
+                    if (userId) { // If logged in, navigate normally
+                        if (targetElement) {
+                            targetElement.classList.remove('hidden'); // Ensure target is visible
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    } else { // If not logged in, redirect to auth
+                        document.getElementById('auth-section').scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
         });
 
 
