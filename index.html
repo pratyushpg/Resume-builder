@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeForge - Craft Your Career Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Tailwind's gray-50 */
+        }
+        /* Custom styles for resume generation to ensure bullet points */
+        .resume-container ul {
+            list-style-type: disc;
+            margin-left: 1.5em; /* Indent bullet points */
+            margin-bottom: 0.5em;
+        }
+        .resume-container li {
+            margin-bottom: 0.2em;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-indigo-700 rounded-lg px-2 py-1 hover:bg-indigo-50 transition-colors">ResumeForge</a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#template-showcase" class="text-gray-600 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Templates</a>
+                <a href="#features-section" class="text-gray-600 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Features</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Pricing</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Blog</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-indigo-700 font-medium hover:text-indigo-900 hidden sm:block">Sign In</a>
+                <a href="#template-showcase" class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition-colors shadow-md">Get Started</a>
+            </div>
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button class="md:hidden text-gray-600 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-md p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white py-20 md:py-28 text-center relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 drop-shadow-lg">
+                Craft Your <span class="text-yellow-300">Perfect Resume</span>, Land Your Dream Job.
+            </h1>
+            <p class="text-lg md:text-xl mb-10 max-w-2xl mx-auto opacity-90">
+                Unlock professional, ATS-friendly templates and powerful tools to create a resume that truly stands out.
+            </p>
+            <a href="#template-showcase" class="bg-white text-indigo-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg transform hover:scale-105 inline-block">
+                Build My Resume Now
+            </a>
+        </div>
+        <!-- Background graphics for visual appeal -->
+        <div class="absolute inset-0 z-0 opacity-20">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="80" r="15" fill="currentColor" class="text-indigo-400"></circle>
+                <circle cx="80" cy="20" r="10" fill="currentColor" class="text-purple-400"></circle>
+                <rect x="50" y="50" width="20" height="20" rx="5" fill="currentColor" class="text-yellow-300"></rect>
+                <polygon points="10 10, 30 5, 25 25" fill="currentColor" class="text-indigo-300"></polygon>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Your Resume Builder Section (Initially Hidden) -->
+    <section id="resume-builder" class="py-16 md:py-24 bg-gray-50 hidden">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">Your Resume Builder</h2>
+            <p id="templateSelectionMessage" class="text-center text-lg text-indigo-700 mb-8">
+                You've selected the <span class="font-semibold" id="selectedTemplateName"></span> template! Now, let's fill in your details.
+            </p>
+
+            <div id="loadingIndicator" class="hidden text-center text-indigo-600 font-medium mb-4">
+                Loading...
+            </div>
+            <div id="errorMessage" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-4" role="alert">
+                <strong class="font-bold">Error!</strong>
+                <span class="block sm:inline" id="errorText">Something went wrong.</span>
+            </div>
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl">
+                <form id="resumeForm" class="space-y-6">
+                    <!-- Hidden input to store selected template type -->
+                    <input type="hidden" id="selectedTemplate" name="selectedTemplate" value="">
+
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="John Doe" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="john.doe@example.com" required>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div>
+                        <label for="jobTitle" class="block text-sm font-medium text-gray-700 mb-1">Current/Desired Job Title</label>
+                        <input type="text" id="jobTitle" name="jobTitle" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="Software Engineer">
+                    </div>
+                    <div>
+                        <label for="summary" class="block text-sm font-medium text-gray-700 mb-1">Professional Summary</label>
+                        <textarea id="summary" name="summary" rows="5" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="Results-driven professional with X years of experience..."></textarea>
+                    </div>
+                    
+                    <!-- New Fields for Technical Details -->
+                    <div>
+                        <label for="skills" class="block text-sm font-medium text-gray-700 mb-1">Skills (Comma-separated: e.g., JavaScript, React, AWS)</label>
+                        <input type="text" id="skills" name="skills" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="Java, Python, SQL, Docker, Agile">
+                    </div>
+                    <div>
+                        <label for="experience" class="block text-sm font-medium text-gray-700 mb-1">Work Experience (Each role on a new line, use bullet points for responsibilities)</label>
+                        <textarea id="experience" name="experience" rows="7" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="Senior Software Engineer, TechCorp (Jan 2022 - Present)
+• Led development of scalable microservices
+• Mentored junior engineers
+
+Software Developer, Innovate Solutions (Jul 2019 - Dec 2021)
+• Built front-end components using React
+• Collaborated on API design"></textarea>
+                    </div>
+                    <div>
+                        <label for="education" class="block text-sm font-medium text-gray-700 mb-1">Education History (Each degree/institution on a new line)</label>
+                        <textarea id="education" name="education" rows="4" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="M.S. in Computer Science, University of XYZ (2021)
+B.S. in Electrical Engineering, State University (2019)"></textarea>
+                    </div>
+
+                    <!-- Display user ID for debugging/reference -->
+                    <div class="mt-6 p-4 bg-gray-100 rounded-lg text-sm text-gray-600">
+                        Your User ID (for data storage): <span id="displayUserId" class="font-mono text-gray-800 break-all">Loading...</span>
+                    </div>
+
+                    <div class="flex justify-end space-x-4 mt-6">
+                        <button type="submit" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors shadow-md">
+                            Save Resume Data
+                        </button>
+                        <!-- Updated Generate Button Styling -->
+                        <button type="button" id="generateResumeBtn" class="bg-green-600 text-white px-8 py-4 text-xl rounded-lg font-bold hover:bg-green-700 transition-colors shadow-lg transform hover:scale-105">
+                            Generate My Resume
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Template Showcase / Featured Templates -->
+    <section id="template-showcase" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Choose from Our Diverse Template Library</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Template Card 1: Modern -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 text-center">
+                    <img src="https://placehold.co/400x500/e0e7ff/4338ca?text=Modern+Template" alt="Modern Resume Template" class="w-full h-auto rounded-md mb-4 shadow-md object-cover">
+                    <h3 class="text-xl font-semibold mb-2">Modern & Clean</h3>
+                    <p class="text-gray-600 mb-4">Sleek design with clear typography, ideal for tech and contemporary roles.</p>
+                    <button class="view-template-btn inline-block bg-indigo-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-600 transition-colors" data-template-type="Modern & Clean">Start Building</button>
+                </div>
+                <!-- Template Card 2: Creative -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 text-center">
+                    <img src="https://placehold.co/400x500/ffe4e6/be185d?text=Creative+Template" alt="Creative Resume Template" class="w-full h-auto rounded-md mb-4 shadow-md object-cover">
+                    <h3 class="text-xl font-semibold mb-2">Creative & Bold</h3>
+                    <p class="text-gray-600 mb-4">Express your personality with unique layouts and subtle color accents.</p>
+                    <button class="view-template-btn inline-block bg-indigo-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-600 transition-colors" data-template-type="Creative & Bold">Start Building</button>
+                </div>
+                <!-- Template Card 3: Professional -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 text-center">
+                    <img src="https://placehold.co/400x500/dbeafe/1e40af?text=Professional+Template" alt="Professional Resume Template" class="w-full h-auto rounded-md mb-4 shadow-md object-cover">
+                    <h3 class="text-xl font-semibold mb-2">Professional & Classic</h3>
+                    <p class="text-gray-600 mb-4">Timeless elegance, perfect for traditional industries and senior roles.</p>
+                    <button class="view-template-btn inline-block bg-indigo-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-600 transition-colors" data-template-type="Professional & Classic">Start Building</button>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#template-showcase" class="bg-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors shadow-md transform hover:scale-105 inline-block">
+                    Explore All Templates
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section id="features-section" class="py-16 md:py-24 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Powerful Features to Help You Succeed</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
+                    <div class="bg-indigo-100 text-indigo-600 p-4 rounded-full mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Easy Customization</h3>
+                    <p class="text-gray-600">Drag-and-drop sections, change colors, fonts, and layouts with intuitive controls.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
+                    <div class="bg-purple-100 text-purple-600 p-4 rounded-full mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1m-1.636 6.364l-.707-.707M12 20v-1m-6.364-1.636l-.707.707M3 12H2m1.636-6.364l.707-.707M6 10h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">AI Writing Assistant</h3>
+                    <p class="text-gray-600">Get smart suggestions for bullet points and action verbs to enhance your content.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
+                    <div class="bg-teal-100 text-teal-600 p-4 rounded-full mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.01 12.01 0 003 12c0 2.831.972 5.433 2.66 7.424L12 22l6.34-2.576c1.688-1.991 2.66-4.593 2.66-7.424a12.01 12.01 0 00-1-3.516z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">ATS-Friendly Designs</h3>
+                    <p class="text-gray-600">Our templates are optimized to pass Applicant Tracking Systems with ease.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="bg-gradient-to-r from-green-500 to-blue-500 text-white py-16 md:py-20 text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Make Your Next Career Move?</h2>
+            <p class="text-lg md:text-xl mb-8 max-w-xl mx-auto opacity-90">
+                Join thousands of successful job seekers who landed their dream jobs with ResumeForge.
+            </p>
+            <a href="#template-showcase" class="bg-white text-green-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg transform hover:scale-105 inline-block">
+                Start Building Your Resume - It's Free!
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-10">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">ResumeForge</h3>
+                <p class="text-sm">Crafting your career story, one resume at a time.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="#template-showcase" class="text-sm hover:text-white transition-colors">Templates</a></li>
+                    <li><a href="#features-section" class="text-sm hover:text-white transition-colors">Features</a></li>
+                    <li><a href="#" class="text-sm hover:text-white transition-colors">Pricing</a></li>
+                    <li><a href="#" class="text-sm hover:text-white transition-colors">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Support</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-sm hover:text-white transition-colors">FAQ</a></li>
+                    <li><a href="#" class="text-sm hover:text-white transition-colors">Contact Us</a></li>
+                    <li><a href="#" class="text-sm hover:text-white transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="text-sm hover:text-white transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold text-white mb-4">Connect</h3>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.273 4.134 4.134 0 001.276 5.412 4.07 4.07 0 01-1.85-.513v.052a4.11 4.11 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.188a11.603 11.603 0 006.29 2.063c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.273 4.134 4.134 0 001.276 5.412 4.07 4.07 0 01-1.85-.513v.052a4.11 4.11 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.188a11.603 11.603 0 006.29 2.063"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.417 2.83 8.134 6.71 9.48.5.09.68-.217.68-.483 0-.237-.008-.865-.013-1.7C6.736 19.335 6.18 18.18 6.18 18.18c-.464-1.176-1.13-1.488-1.13-1.488-.927-.63.07-.618.07-.618 1.026.072 1.564 1.054 1.564 1.054.912 1.56 2.392 1.11 2.97.85.093-.66.357-1.11.65-1.36-2.278-.258-4.665-1.14-4.665-5.078 0-1.116.4-2.028 1.053-2.744-.104-.258-.455-1.298.1-2.705 0 0 .86-.275 2.81 1.047.818-.228 1.68-.342 2.54-.347.86.005 1.722.119 2.54.347 1.95-1.322 2.81-1.047 2.81-1.047.555 1.407.205 2.447.1 2.705.653.716 1.053 1.628 1.053 2.744 0 3.948-2.392 4.816-4.673 5.07.36.31.67.92.67 1.85 0 1.336-.013 2.415-.013 2.748 0 .267.18.577.688.484C20.17 20.15 23 16.433 23 12.017 23 6.484 18.523 2 12 2Z"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-500">
+            &copy; 2025 ResumeForge. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Firebase SDK Imports and Initialization -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables for Firebase instances
+        let app;
+        let auth;
+        let db;
+        let userId = 'anonymous'; // Default to anonymous
+        let currentLoadedResumeData = {}; // To store the latest loaded data
+
+        // Helper function for exponential backoff
+        async function fetchWithRetry(url, options, retries = 5, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429 || response.status >= 500) { // Too Many Requests or Server Error
+                        if (i < retries - 1) {
+                            await new Promise(res => setTimeout(res, delay));
+                            delay *= 2; // Exponential backoff
+                            continue;
+                        }
+                    }
+                    return response;
+                } catch (error) {
+                        if (i < retries - 1) {
+                            await new Promise(res => setTimeout(res, delay));
+                            delay *= 2; // Exponential backoff
+                            continue;
+                        }
+                        throw error;
+                }
+            }
+            throw new Error('All retries failed');
+        }
+
+        // Initialize Firebase and Authenticate User
+        window.onload = async () => {
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+            const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+            if (Object.keys(firebaseConfig).length === 0) {
+                console.error("Firebase config is missing. Please ensure __firebase_config is set.");
+                document.getElementById('errorMessage').classList.remove('hidden');
+                document.getElementById('errorText').innerText = "Firebase is not configured. Data storage will not work.";
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Authenticate user
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        document.getElementById('displayUserId').innerText = userId;
+                        console.log("Authenticated as user:", userId);
+
+                        // Load existing resume data for the user
+                        await loadResumeData(userId, appId);
+                    } else {
+                        console.log("No user is signed in.");
+                        document.getElementById('displayUserId').innerText = 'Not authenticated';
+                        // Optionally sign in anonymously if not already
+                        if (!auth.currentUser) {
+                            await signInAnonymously(auth);
+                        }
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error initializing Firebase or authenticating:", error);
+                document.getElementById('errorMessage').classList.remove('hidden');
+                document.getElementById('errorText').innerText = `Failed to initialize app or authenticate: ${error.message}`;
+            }
+        };
+
+        // Function to show loading indicator
+        function showLoading(isVisible) {
+            document.getElementById('loadingIndicator').classList.toggle('hidden', !isVisible);
+        }
+
+        // Function to show error message
+        function showErrorMessage(message) {
+            document.getElementById('errorMessage').classList.remove('hidden');
+            document.getElementById('errorText').innerText = message;
+        }
+
+        // Function to hide error message
+        function hideErrorMessage() {
+            document.getElementById('errorMessage').classList.add('hidden');
+            document.getElementById('errorText').innerText = '';
+        }
+
+        // Load Resume Data from Firestore
+        async function loadResumeData(currentUserId, currentAppId) {
+            showLoading(true);
+            hideErrorMessage();
+            try {
+                // Private data storage path for the user's resume
+                const userResumeDocRef = doc(db, `artifacts/${currentAppId}/users/${currentUserId}/resumes`, 'myResume');
+
+                // Using onSnapshot for real-time updates
+                onSnapshot(userResumeDocRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        currentLoadedResumeData = data; // Store the latest data
+                        document.getElementById('fullName').value = data.fullName || '';
+                        document.getElementById('email').value = data.email || '';
+                        document.getElementById('phone').value = data.phone || '';
+                        document.getElementById('jobTitle').value = data.jobTitle || '';
+                        document.getElementById('summary').value = data.summary || '';
+                        document.getElementById('skills').value = data.skills || ''; // Load new field
+                        document.getElementById('experience').value = data.experience || ''; // Load new field
+                        document.getElementById('education').value = data.education || ''; // Load new field
+                        document.getElementById('selectedTemplate').value = data.selectedTemplate || '';
+
+                        if (data.selectedTemplate) {
+                            document.getElementById('selectedTemplateName').innerText = data.selectedTemplate;
+                            document.getElementById('templateSelectionMessage').classList.remove('hidden');
+                        } else {
+                            document.getElementById('templateSelectionMessage').classList.add('hidden');
+                        }
+                        // If data is loaded, show the builder
+                        document.getElementById('resume-builder').classList.remove('hidden');
+
+                        console.log("Resume data loaded:", data);
+                    } else {
+                        console.log("No resume data found for user:", currentUserId);
+                        currentLoadedResumeData = {}; // Clear data if none found
+                        // Keep builder hidden if no data
+                        document.getElementById('resume-builder').classList.add('hidden');
+
+                    }
+                    showLoading(false);
+                }, (error) => {
+                    console.error("Error listening to resume data:", error);
+                    showErrorMessage(`Failed to load resume data: ${error.message}`);
+                    showLoading(false);
+                });
+
+            } catch (error) {
+                console.error("Error setting up onSnapshot for resume data:", error);
+                showErrorMessage(`Failed to retrieve resume data: ${error.message}`);
+                showLoading(false);
+            }
+        }
+
+        // Save Resume Data to Firestore
+        document.getElementById('resumeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            showLoading(true);
+            hideErrorMessage();
+
+            if (!db || !userId || userId === 'anonymous') {
+                showErrorMessage("Database not initialized or user not authenticated. Please wait for authentication to complete.");
+                showLoading(false);
+                return;
+            }
+
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                jobTitle: document.getElementById('jobTitle').value,
+                summary: document.getElementById('summary').value,
+                skills: document.getElementById('skills').value, // Save new field
+                experience: document.getElementById('experience').value, // Save new field
+                education: document.getElementById('education').value, // Save new field
+                selectedTemplate: document.getElementById('selectedTemplate').value, // Save selected template
+                timestamp: new Date()
+            };
+
+            try {
+                // Private data storage path for the user's resume
+                const userResumeDocRef = doc(db, `artifacts/${__app_id}/users/${userId}/resumes`, 'myResume');
+                await setDoc(userResumeDocRef, formData);
+                currentLoadedResumeData = formData; // Update local cache
+                console.log("Resume data saved successfully!");
+                showLoading(false);
+                // Optionally provide user feedback (e.g., a success message)
+            } catch (error) {
+                console.error("Error saving resume data:", error);
+                showErrorMessage(`Failed to save resume data: ${error.message}`);
+                showLoading(false);
+            }
+        });
+
+        // Handle "Start Building" button clicks
+        document.querySelectorAll('.view-template-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const templateType = e.target.dataset.templateType;
+                
+                // Show the resume builder section
+                document.getElementById('resume-builder').classList.remove('hidden');
+                document.getElementById('resume-builder').scrollIntoView({ behavior: 'smooth' });
+
+                // Display a message indicating template selection
+                document.getElementById('selectedTemplateName').innerText = templateType;
+                document.getElementById('templateSelectionMessage').classList.remove('hidden');
+
+                // Update the hidden input for selected template
+                document.getElementById('selectedTemplate').value = templateType;
+
+                // Update the current loaded data immediately to reflect choice
+                currentLoadedResumeData.selectedTemplate = templateType;
+            });
+        });
+
+        // Update the "Build My Resume Now" (Hero) and "Explore All Templates" buttons/links
+        // These now scroll to the template showcase if the builder is not yet visible,
+        // or directly to the builder if a template is already implicitly or explicitly chosen.
+        document.querySelectorAll('a[href="#template-showcase"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('template-showcase').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        document.querySelectorAll('a[href="#resume-builder"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                // If a template is selected or data is present, scroll to builder and show it
+                if (document.getElementById('selectedTemplate').value || Object.keys(currentLoadedResumeData).length > 0) {
+                     document.getElementById('resume-builder').classList.remove('hidden');
+                     document.getElementById('resume-builder').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    // Otherwise, prompt to select a template first
+                    document.getElementById('template-showcase').scrollIntoView({ behavior: 'smooth' });
+                    // Optionally add a subtle alert or highlight to template section
+                    console.log("Please select a template first!");
+                }
+            });
+        });
+
+
+        // --- Resume Generation Logic ---
+        document.getElementById('generateResumeBtn').addEventListener('click', async () => {
+            showLoading(true);
+            hideErrorMessage();
+
+            if (!currentLoadedResumeData || Object.keys(currentLoadedResumeData).length === 0 || !currentLoadedResumeData.fullName) {
+                showErrorMessage("Please fill out your resume details and save them first.");
+                showLoading(false);
+                return;
+            }
+
+            const resumeHTML = generateResumeHTML(currentLoadedResumeData);
+            if (resumeHTML) {
+                const newWindow = window.open('', '_blank');
+                if (newWindow) {
+                    newWindow.document.write(resumeHTML);
+                    newWindow.document.close();
+                } else {
+                    showErrorMessage("Please allow pop-ups to generate your resume.");
+                }
+            } else {
+                showErrorMessage("Could not generate resume. Please ensure a template is selected and data is filled.");
+            }
+            showLoading(false);
+        });
+
+        function formatTextareaContent(text) {
+            if (!text) return '';
+            // Split by new line, trim each line, and then create list items
+            return text.split('\n').filter(line => line.trim() !== '').map(line => `<li>${line.trim()}</li>`).join('');
+        }
+
+        function generateResumeHTML(data) {
+            const selectedTemplate = data.selectedTemplate || 'Modern & Clean'; // Default if none selected
+            let resumeContent = '';
+            let templateSpecificStyles = '';
+
+            // Format skills, experience, and education for display
+            const formattedSkills = data.skills ? `<ul>${data.skills.split(',').map(s => `<li>${s.trim()}</li>`).join('')}</ul>` : '<ul><li>List your key technical and soft skills here.</li></ul>';
+            const formattedExperience = formatTextareaContent(data.experience) || '<ul><li>Software Engineer, Tech Solutions (Jan 2022 - Present)</li><li>Managed full-stack development.</li></ul>';
+            const formattedEducation = formatTextareaContent(data.education) || '<ul><li>M.S. in Computer Science, University (2021)</li></ul>';
+
+
+            // Base styling for print optimization
+            // Changed font to 'Roboto', increased base font size, and adjusted some heading sizes
+            const basePrintStyles = `
+                @page { margin: 1in; }
+                body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; font-size: 16px; }
+                .resume-container { width: 8.5in; min-height: 11in; margin: 0 auto; background: white; padding: 1in; box-shadow: none; border: none; }
+                h1 { font-size: 2.8em; margin-bottom: 0.2em; color: #1a202c; }
+                h2 { font-size: 1.8em; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4em; margin-top: 1.8em; margin-bottom: 1em; color: #2d3748; }
+                h3 { font-size: 1.4em; margin-bottom: 0.6em; color: #2d3748; }
+                p { margin-bottom: 0.6em; }
+                ul { list-style-type: disc; margin-left: 2em; margin-bottom: 1em; }
+                li { margin-bottom: 0.3em; }
+                .contact-info { font-size: 1.1em; color: #4a5568; margin-bottom: 1.2em; }
+                .section-content { margin-bottom: 1.2em; }
+            `;
+
+
+            if (selectedTemplate === 'Modern & Clean') {
+                templateSpecificStyles = `
+                    .modern-header { background-color: #3f51b5; color: white; padding: 1em; text-align: center; border-radius: 0.5em 0.5em 0 0; }
+                    .modern-header h1 { color: white; margin-bottom: 0.1em; }
+                    .modern-section h2 { border-color: #3f51b5; color: #3f51b5; }
+                `;
+                resumeContent = `
+                    <div class="resume-container modern-template">
+                        <div class="modern-header">
+                            <h1>${data.fullName || 'Full Name'}</h1>
+                            <p class="text-base">${data.jobTitle || 'Job Title'}</p>
+                        </div>
+                        <div class="contact-info">
+                            ${data.email ? `<p>${data.email}</p>` : ''}
+                            ${data.phone ? `<p>${data.phone}</p>` : ''}
+                        </div>
+
+                        <div class="modern-section">
+                            <h2>Professional Summary</h2>
+                            <div class="section-content">
+                                <p>${data.summary || 'A brief, impactful summary of your skills and experience.'}</p>
+                            </div>
+                        </div>
+
+                        <div class="modern-section">
+                            <h2>Skills</h2>
+                            <div class="section-content">
+                                ${formattedSkills}
+                            </div>
+                        </div>
+
+                        <div class="modern-section">
+                            <h2>Experience</h2>
+                            <div class="section-content">
+                                ${formattedExperience}
+                            </div>
+                        </div>
+
+                        <div class="modern-section">
+                            <h2>Education</h2>
+                            <div class="section-content">
+                                ${formattedEducation}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (selectedTemplate === 'Creative & Bold') {
+                templateSpecificStyles = `
+                    .creative-header { background-color: #ef4444; color: white; padding: 1.5em; text-align: center; border-radius: 0.5em; margin-bottom: 1em; }
+                    .creative-header h1 { color: white; margin-bottom: 0.1em; font-size: 3.2em; } /* Larger font for creative title */
+                    .creative-contact { background-color: #fee2e2; padding: 0.5em; border-radius: 0.3em; text-align: center; font-size: 1em; margin-bottom: 1.5em; color: #be185d; }
+                    .creative-section h2 { border-color: #ef4444; color: #ef4444; font-size: 1.9em; } /* Larger font for creative section titles */
+                `;
+                resumeContent = `
+                    <div class="resume-container creative-template">
+                        <div class="creative-header">
+                            <h1>${data.fullName || 'Full Name'}</h1>
+                            <p>${data.jobTitle || 'Creative Professional'}</p>
+                        </div>
+                        <div class="creative-contact">
+                            ${data.email ? `<span>${data.email}</span>` : ''}
+                            ${data.phone ? ` | <span>${data.phone}</span>` : ''}
+                            ${(data.email || data.phone) ? '' : 'Contact Info'}
+                        </div>
+
+                        <div class="creative-section">
+                            <h2>Summary</h2>
+                            <div class="section-content">
+                                <p>${data.summary || 'A dynamic and innovative professional with a passion for creative problem-solving and a flair for unique design approaches.'}</p>
+                            </div>
+                        </div>
+
+                        <div class="creative-section">
+                            <h2>Skills</h2>
+                            <div class="section-content">
+                                ${formattedSkills}
+                            </div>
+                        </div>
+
+                        <div class="creative-section">
+                            <h2>Experience</h2>
+                            <div class="section-content">
+                                ${formattedExperience}
+                            </div>
+                        </div>
+
+                        <div class="creative-section">
+                            <h2>Education</h2>
+                            <div class="section-content">
+                                ${formattedEducation}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (selectedTemplate === 'Professional & Classic') {
+                templateSpecificStyles = `
+                    .professional-header { text-align: center; border-bottom: 3px solid #1e40af; padding-bottom: 0.5em; margin-bottom: 1.5em; }
+                    .professional-header h1 { font-size: 3.2em; margin-bottom: 0.1em; color: #1e40af; } /* Larger font for professional title */
+                    .professional-contact { font-size: 1.1em; text-align: center; margin-bottom: 1em; }
+                    .professional-section h2 { border-color: #1e40af; color: #1e40af; font-size: 2em; margin-bottom: 1em; } /* Larger font for professional section titles */
+                    .professional-section h3 { font-size: 1.5em; margin-bottom: 0.4em; color: #2563eb; }
+                `;
+                resumeContent = `
+                    <div class="resume-container professional-template">
+                        <div class="professional-header">
+                            <h1>${data.fullName || 'Full Name'}</h1>
+                            <p class="text-lg">${data.jobTitle || 'Experienced Professional'}</p>
+                        </div>
+                        <div class="professional-contact">
+                            ${data.email ? `<span>${data.email}</span>` : ''}
+                            ${data.phone ? ` | <span>${data.phone}</span>` : ''}
+                        </div>
+
+                        <div class="professional-section">
+                            <h2>Executive Summary</h2>
+                            <div class="section-content">
+                                <p>${data.summary || 'A highly accomplished and detail-oriented professional with extensive experience in leading teams and driving strategic initiatives within dynamic environments. Proven ability to achieve organizational goals through effective leadership and innovative solutions.'}</p>
+                            </div>
+                        </div>
+
+                        <div class="professional-section">
+                            <h2>Skills</h2>
+                            <div class="section-content">
+                                ${formattedSkills}
+                            </div>
+                        </div>
+
+                        <div class="professional-section">
+                            <h2>Work History</h2>
+                            <div class="section-content">
+                                ${formattedExperience}
+                            </div>
+                        </div>
+
+                        <div class="professional-section">
+                            <h2>Education</h2>
+                            <div class="section-content">
+                                ${formattedEducation}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Fallback / default template if none explicitly chosen or recognized
+                resumeContent = `
+                    <div class="resume-container">
+                        <h1>${data.fullName || 'Your Name'}</h1>
+                        <p class="contact-info">${data.email || 'Email Address'} | ${data.phone || 'Phone Number'}</p>
+                        <h2>Summary</h2>
+                        <div class="section-content">
+                            <p>${data.summary || 'Enter your professional summary here.'}</p>
+                        </div>
+                        <h2>Job Title</h2>
+                        <div class="section-content">
+                            <p>${data.jobTitle || 'Enter your current or desired job title here.'}</p>
+                        </div>
+                        <h2>Skills</h2>
+                        <div class="section-content">
+                            ${formattedSkills}
+                        </div>
+                        <h2>Experience</h2>
+                        <div class="section-content">
+                            ${formattedExperience}
+                        </div>
+                        <h2>Education</h2>
+                        <div class="section-content">
+                            ${formattedEducation}
+                        </div>
+                        <p>This is a basic template. Choose a specific template from the homepage to see a different style!</p>
+                    </div>
+                `;
+            }
+
+            return `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>${data.fullName || 'Resume'} - ${selectedTemplate} Template</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+                    <style>
+                        ${basePrintStyles}
+                        ${templateSpecificStyles}
+                    </style>
+                </head>
+                <body>
+                    ${resumeContent}
+                </body>
+                </html>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
